@@ -21,6 +21,10 @@ services:
       - KC_HTTP_RELATIVE_PATH=/auth
       
     command: ["start-dev", "--http-relative-path=/auth"]
+    volumes:
+      # Persistencia del H2 embebido: sin esto, recrear el contenedor
+      # (por ejemplo al actualizar la imagen) borra realm, clientes y usuarios.
+      - /opt/edenahealth/keycloak-data:/opt/keycloak/data
     networks:
       - mi_signes_networks
 
