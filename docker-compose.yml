@@ -19,6 +19,10 @@ services:
       - KEYCLOAK_ADMIN_PASSWORD=Asd.123*+-
       
       - KC_HTTP_ENABLED=true
+      # H2 2.x: el URL por defecto de Keycloak 21 trae AUTO_SERVER=TRUE, que
+      # falla si FILE_LOCK queda en FS/NO ("AUTO_SERVER=TRUE && ... [50100-214]").
+      # Sustituir las properties por defecto elimina AUTO_SERVER y fija FILE.
+      - "KC_DB_URL_PROPERTIES=;FILE_LOCK=FILE"
       - KC_PROXY=edge
       - KC_HOSTNAME_STRICT=false
       - KC_HTTP_RELATIVE_PATH=/auth
