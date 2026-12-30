@@ -2,7 +2,10 @@ version: '3.9'
 
 services:
   keycloak:
-    image: quay.io/keycloak/keycloak:21.1.2
+    # 21.1.1 usa H2 1.x: los archivos H2 existentes (realm, clientes, usuarios)
+    # no son migrables automáticamente a 21.1.2 (H2 2.x). El bug del Admin
+    # Console #19883 se corrige abajo vía atributo post.logout.redirect.uris.
+    image: quay.io/keycloak/keycloak:21.1.1
     container_name: keycloak
     restart: unless-stopped
     environment:
